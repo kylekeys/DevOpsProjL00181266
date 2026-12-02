@@ -42,9 +42,39 @@ function countLines(text) {
   return text.replace(/\r?\n$/, '').split(/\r?\n/).length;
 }
 
+/**
+ * Returns the most common words as [{ word, count }], highest first.
+ * Case is ignored ("The" and "the" are the same word) and punctuation
+ * is removed, except apostrophes inside words like "don't".
+ * Words with the same count are sorted alphabetically.
+ */
+function topWords(text, limit = 10) {
+  if (!text) {
+    return [];
+  }
+
+  const words = text
+    .toLowerCase()
+    .replace(/[^a-z0-9'\s]/g, ' ')
+    .split(/\s+/)
+    .map((word) => word.replace(/^'+|'+$/g, ''))
+    .filter((word) => word.length > 0);
+
+  const counts = new Map();
+  for (const word of words) {
+    counts.set(word, (counts.get(word) || 0) + 1);
+  }
+
+  return [...counts.entries()]
+    .map(([word, count]) => ({ word, count }))
+    .sort((a, b) => b.count - a.count || a.word.localeCompare(b.word))
+    .slice(0, limit);
+}
+
 module.exports = {
   countWords,
   countCharacters,
   countCharactersNoSpaces,
   countLines,
+  topWords,
 };
