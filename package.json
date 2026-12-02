@@ -1,0 +1,26 @@
+{
+  "name": "word-counter",
+  "version": "1.0.0",
+  "description": "A command-line word counter: words, characters, lines, reading time and most frequent words.",
+  "main": "index.js",
+  "bin": {
+    "word-counter": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js sample.txt",
+    "test": "jest --coverage --passWithNoTests"
+  },
+  "keywords": [
+    "word-counter",
+    "cli",
+    "devops"
+  ],
+  "author": "Kyle Keys (L00181266)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
