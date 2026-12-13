@@ -71,10 +71,18 @@ function topWords(text, limit = 10) {
     .slice(0, limit);
 }
 
-module.exports = {
+const WordCounter = {
   countWords,
   countCharacters,
   countCharactersNoSpaces,
   countLines,
   topWords,
 };
+
+// Works in Node (require) and in the browser (<script> tag),
+// so the web page uses the exact same code as the CLI.
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = WordCounter;
+} else {
+  globalThis.WordCounter = WordCounter;
+}

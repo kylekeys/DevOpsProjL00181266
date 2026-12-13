@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Word Counter</h1>
+    <p class="intro">Paste or type your text below to count it.</p>
+
+    <label for="text">Your text</label>
+    <textarea id="text" rows="12" placeholder="Paste your text here..."></textarea>
+    <button id="count-btn" type="button">Count</button>
+
+    <section class="stats" aria-live="polite">
+      <div class="stat"><span class="value" id="words">0</span><span class="label">Words</span></div>
+      <div class="stat"><span class="value" id="lines">0</span><span class="label">Lines</span></div>
+    </section>
+
+    <h2>Top 10 words</h2>
+    <ol id="top-words"></ol>
+  </main>
+
+  <script src="../src/counter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

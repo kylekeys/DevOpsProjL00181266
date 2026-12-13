@@ -24,6 +24,16 @@ module.exports = [
     },
   },
   {
+    files: ['web/**/*.js'],
+    languageOptions: {
+      sourceType: 'script',
+      globals: {
+        ...globals.browser,
+        WordCounter: 'readonly',
+      },
+    },
+  },
+  {
     files: ['tests/**/*.js'],
     languageOptions: {
       globals: {
