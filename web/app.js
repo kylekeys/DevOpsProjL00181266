@@ -4,6 +4,8 @@
   const textBox = document.getElementById('text');
   const countButton = document.getElementById('count-btn');
   const wordsEl = document.getElementById('words');
+  const charsEl = document.getElementById('chars');
+  const charsNoSpacesEl = document.getElementById('chars-no-spaces');
   const linesEl = document.getElementById('lines');
   const topWordsEl = document.getElementById('top-words');
 
@@ -11,6 +13,8 @@
     const text = textBox.value;
 
     wordsEl.textContent = WordCounter.countWords(text);
+    charsEl.textContent = WordCounter.countCharacters(text);
+    charsNoSpacesEl.textContent = WordCounter.countCharactersNoSpaces(text);
     linesEl.textContent = WordCounter.countLines(text);
 
     topWordsEl.innerHTML = '';
