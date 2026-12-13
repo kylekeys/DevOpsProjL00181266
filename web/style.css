@@ -73,3 +73,18 @@ textarea:focus {
 #top-words li {
   padding: 0.15rem 0;
 }
+
+.upload {
+  margin-bottom: 1.25rem;
+}
+
+.file-message {
+  margin: 0.4rem 0 0;
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  color: #166534;
+}
+
+.file-message.error {
+  color: #b91c1c;
+}
