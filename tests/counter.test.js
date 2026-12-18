@@ -79,6 +79,18 @@ describe('topWords', () => {
   });
 });
 
+describe('characters with and without spaces', () => {
+  test('a typical essay sentence gives two different counts', () => {
+    const sentence = 'The quick brown fox jumps.';
+    expect(countCharacters(sentence)).toBe(26);
+    expect(countCharactersNoSpaces(sentence)).toBe(22);
+  });
+  test('the difference is the number of spaces and tabs', () => {
+    const text = 'a b\tc  d';
+    expect(countCharacters(text) - countCharactersNoSpaces(text)).toBe(4);
+  });
+});
+
 describe('browser support', () => {
   test('exports every counting function so the web page can use them', () => {
     const counter = require('../src/counter');
