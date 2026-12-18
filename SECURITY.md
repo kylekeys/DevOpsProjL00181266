@@ -2,20 +2,26 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
 | Version | Supported          |
 | ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| 1.0.x   | :white_check_mark: |
+| < 1.0   | :x:                |
+
+## Automated security checks
+
+Every push and pull request to `main` runs these checks in GitHub Actions:
+
+- **npm audit** (`.github/workflows/node.yml`): checks our npm dependencies against
+  the GitHub Advisory Database and fails the build on any high or critical vulnerability.
+- **CodeQL** (`.github/workflows/codeql.yml`): static analysis of the JavaScript code
+  for security bugs. It also runs every Monday. Results appear under the
+  repository's **Security → Code scanning** tab.
+- **Dependabot** (`.github/dependabot.yml`): opens a pull request each week when an
+  npm package or a GitHub Action we use has a newer version or a security fix.
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Please do not open a public issue for a security problem. Instead, report it privately
+through the repository's **Security → Report a vulnerability** page. You can expect a
+reply within 7 days. If the report is accepted, a fix will be released in a patch
+version and you will be credited in the release notes.
