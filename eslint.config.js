@@ -30,6 +30,8 @@ module.exports = [
       globals: {
         ...globals.browser,
         WordCounter: 'readonly',
+        FileType: 'readonly',
+        mammoth: 'readonly',
       },
     },
   },
