@@ -2,7 +2,6 @@
   'use strict';
 
   const textBox = document.getElementById('text');
-  const countButton = document.getElementById('count-btn');
   const wordsEl = document.getElementById('words');
   const charsEl = document.getElementById('chars');
   const charsNoSpacesEl = document.getElementById('chars-no-spaces');
@@ -25,9 +24,7 @@
     });
   }
 
-  countButton.addEventListener('click', showCounts);
-
-  // Count straight away when text is pasted in, without pressing the button.
-  // The paste event fires before the text lands in the box, so wait a tick.
-  textBox.addEventListener('paste', () => setTimeout(showCounts, 0));
+  // Update the counts live on every change: typing, pasting, cutting or deleting.
+  textBox.addEventListener('input', showCounts);
+  showCounts();
 })();
