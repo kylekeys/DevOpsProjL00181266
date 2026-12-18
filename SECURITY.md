@@ -14,8 +14,8 @@ Every push and pull request to `main` runs these checks in GitHub Actions:
 - **npm audit** (`.github/workflows/node.yml`): checks our npm dependencies against
   the GitHub Advisory Database and fails the build on any high or critical vulnerability.
 - **CodeQL** (`.github/workflows/codeql.yml`): static analysis of the JavaScript code
-  for security bugs. It also runs every Monday. Results appear under the
-  repository's **Security → Code scanning** tab.
+  for security bugs. It also runs every Monday. The job fails if CodeQL finds a problem,
+  and the full results are saved as the `codeql-results` artifact on each workflow run.
 - **Dependabot** (`.github/dependabot.yml`): opens a pull request each week when an
   npm package or a GitHub Action we use has a newer version or a security fix.
 
