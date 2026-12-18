@@ -78,3 +78,26 @@ describe('topWords', () => {
     expect(topWords('')).toEqual([]);
   });
 });
+
+describe('browser support', () => {
+  test('exports every counting function so the web page can use them', () => {
+    const counter = require('../src/counter');
+    expect(Object.keys(counter).sort()).toEqual([
+      'countCharacters',
+      'countCharactersNoSpaces',
+      'countLines',
+      'countWords',
+      'topWords',
+    ]);
+  });
+
+  test('puts WordCounter on the global object when there is no module system', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const vm = require('vm');
+    const code = fs.readFileSync(path.join(__dirname, '../src/counter.js'), 'utf8');
+    const browser = {};
+    vm.runInNewContext(code, browser);
+    expect(browser.WordCounter.countWords('pasted text here')).toBe(3);
+  });
+});
